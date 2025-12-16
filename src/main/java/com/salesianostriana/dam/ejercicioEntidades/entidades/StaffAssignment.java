@@ -17,10 +17,13 @@ import java.sql.Timestamp;
 @AllArgsConstructor
 public class StaffAssignment {
 
-    @Id
-    @GeneratedValue
-    private Long id;
+   @EmbeddedId
+   private StaffAssignment_PK pk = new StaffAssignment_PK();
 
+    public StaffAssignment(Attendee i, Event e){
+        this.attendee = i;
+        this.event = e;
+    }
 
     @ManyToOne
     @MapsId("attendeeId")

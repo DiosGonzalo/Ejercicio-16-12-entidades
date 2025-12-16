@@ -12,6 +12,13 @@ import lombok.NoArgsConstructor;
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
+@Table(
+        name = "TICKET",
+        uniqueConstraints = @UniqueConstraint(
+                name = "ATTENDEE_EVENT_TYPE",
+                columnNames = {"attendee_id", "event_id", "ticket_type"}
+        )
+)
 public class Ticket {
     @Id
     @GeneratedValue
